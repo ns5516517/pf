@@ -1,16 +1,16 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import {
   FileText,
   Mail,
   ArrowRight,
-  ImageOff,
   Box,
   Sparkles,
   Gauge,
 } from "lucide-react";
-import { STATIONS, type StationId } from "@/data/stations";
+import { PROFILE, STATIONS, type StationId } from "@/data/stations";
 import {
   QUALITY_PRESETS,
   type QualityPreference,
@@ -225,23 +225,31 @@ export function PortfolioApp() {
               aria-label="Hero intro card"
               className="glass-hero pointer-events-auto mx-auto flex w-full max-w-[740px] flex-col items-center gap-6 rounded-[30px] p-6 sm:flex-row sm:gap-8 sm:p-8"
             >
-              {/* NO IMAGE PLACEHOLDER */}
-              <div className="placeholder-box flex h-[230px] w-full max-w-[260px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-[22px] sm:h-[310px] sm:w-[252px]">
-                <ImageOff className="h-10 w-10 text-[#f3e6c8]/50" />
-                <span className="font-mono text-[11px] font-medium tracking-[0.18em] text-[#f3e6c8]/65">
-                  NO IMAGE
-                </span>
+              {/* PORTRAIT PHOTO */}
+              <div className="relative h-[230px] w-full max-w-[260px] shrink-0 overflow-hidden rounded-[22px] border border-white/25 shadow-[0_14px_40px_rgba(12,6,22,0.45)] sm:h-[310px] sm:w-[252px]">
+                <Image
+                  src={PROFILE.portraitSrc}
+                  alt={PROFILE.name}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 260px, 252px"
+                  className="object-cover object-top"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1e142c]/65 to-transparent" />
               </div>
 
-              {/* HERO LOREM CONTENT */}
+              {/* HERO REAL CONTENT */}
               <div className="flex flex-1 flex-col items-start text-left">
                 <h1 className="text-[46px] font-bold leading-[1.02] tracking-[-0.03em] text-[#f3e6c8] sm:text-[58px]">
-                  Lorem
+                  {PROFILE.firstName}
                   <br />
-                  Ipsum
+                  {PROFILE.lastName}
                 </h1>
-                <p className="mt-3 text-[14.5px] leading-[1.52] text-[#ebe4f5]/85 sm:text-[15.5px]">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+                <p className="mt-2 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f3e6c8]/72">
+                  {PROFILE.role}
+                </p>
+                <p className="mt-2.5 text-[14.5px] leading-[1.52] text-[#ebe4f5]/85 sm:text-[15.5px]">
+                  {PROFILE.shortTagline}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-3.5 text-[12.5px] font-medium text-[#f3e6c8]">
@@ -261,18 +269,17 @@ export function PortfolioApp() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleSelectStation("experience")}
+                    onClick={() => handleSelectStation("skills")}
                     className="border-b border-[#f3e6c8]/45 pb-0.5 hover:border-[#f3e6c8]"
                   >
-                    Experience
+                    Skills
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectStation("contact")}
+                  <a
+                    href={`mailto:${PROFILE.email}`}
                     className="border-b border-[#f3e6c8]/45 pb-0.5 hover:border-[#f3e6c8]"
                   >
                     Email
-                  </button>
+                  </a>
                 </div>
 
                 <div className="mt-6 flex w-full max-w-[290px] flex-col gap-2.5">
@@ -383,11 +390,13 @@ export function PortfolioApp() {
             />
           )}
 
-          {mode === "hero" && engine === "world" && (
-            <div className="glass-pill pointer-events-none rounded-full px-4 py-1.5 font-mono text-[10.5px] tracking-[0.12em] text-[#f3e6c8]/75">
-              DRAG TO ORBIT · SCROLL TO ZOOM · CLICK A STATION
-            </div>
-          )}
+          {process.env.NODE_ENV === "development" &&
+            mode === "hero" &&
+            engine === "world" && (
+              <div className="glass-pill pointer-events-none rounded-full px-4 py-1.5 font-mono text-[10.5px] tracking-[0.12em] text-[#f3e6c8]/75">
+                DRAG TO ORBIT · SCROLL TO ZOOM · CLICK A STATION
+              </div>
+            )}
         </footer>
       </div>
 

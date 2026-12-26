@@ -1,16 +1,28 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   ArrowRight,
   ChevronDown,
   ChevronUp,
-  ImageOff,
+  ExternalLink,
   Sparkles,
   Send,
   Flame,
+  Phone,
+  Mail,
+  Layers,
+  Code2,
+  Rocket,
+  Wand2,
+  Server,
+  Globe,
+  Plug,
+  Database,
+  MonitorSmartphone,
 } from "lucide-react";
-import type { StationData, StationId } from "@/data/stations";
+import { PROFILE, type StationData, type StationId } from "@/data/stations";
 
 interface PlatformPanelProps {
   station: StationData;
@@ -25,6 +37,127 @@ interface PlatformPanelProps {
   onOpenResume: () => void;
   onOpenLantern: () => void;
   onSendPostcard: (name: string) => void;
+}
+
+function SkillLogo({ id, color }: { id: string; color: "cyan" | "pink" }) {
+  const iconClass = "h-4 w-4 shrink-0";
+  const accentClass = color === "cyan" ? "text-[#4df2e6]" : "text-[#f582c8]";
+
+  switch (id) {
+    case "sk-1":
+      return (
+        <Image
+          src="/icons/typescript.svg"
+          alt="TypeScript"
+          width={16}
+          height={16}
+          className="h-4 w-4 shrink-0 rounded-[3px]"
+        />
+      );
+    case "sk-2":
+      return (
+        <Image
+          src="/icons/react.svg"
+          alt="React"
+          width={16}
+          height={16}
+          className={iconClass}
+        />
+      );
+    case "sk-3":
+      return (
+        <Image
+          src="/icons/nextjs.svg"
+          alt="Next.js"
+          width={16}
+          height={16}
+          className="h-4 w-4 shrink-0 rounded-full ring-1 ring-white/30"
+        />
+      );
+    case "sk-4":
+      return <Server className={`h-3.5 w-3.5 shrink-0 ${accentClass}`} />;
+    case "sk-5":
+      return <Globe className={`h-3.5 w-3.5 shrink-0 ${accentClass}`} />;
+    case "sk-6":
+      return <Layers className={`h-3.5 w-3.5 shrink-0 ${accentClass}`} />;
+    case "sk-7":
+      return <Sparkles className={`h-3.5 w-3.5 shrink-0 ${accentClass}`} />;
+    case "sk-8":
+      return <Plug className={`h-3.5 w-3.5 shrink-0 ${accentClass}`} />;
+    case "sk-9":
+      return <Database className={`h-3.5 w-3.5 shrink-0 ${accentClass}`} />;
+    case "sk-10":
+      return (
+        <MonitorSmartphone className={`h-3.5 w-3.5 shrink-0 ${accentClass}`} />
+      );
+    case "sk-11":
+      return (
+        <Image
+          src="/icons/vercel.svg"
+          alt="Vercel"
+          width={14}
+          height={14}
+          className="h-3.5 w-3.5 shrink-0 invert"
+        />
+      );
+    case "sk-12":
+      return (
+        <span className="inline-flex shrink-0 items-center gap-1">
+          <Image
+            src="/icons/git.svg"
+            alt="Git"
+            width={15}
+            height={15}
+            className="h-[15px] w-[15px] shrink-0"
+          />
+          <Image
+            src="/icons/github.svg"
+            alt="GitHub"
+            width={15}
+            height={15}
+            className="h-[15px] w-[15px] shrink-0 invert"
+          />
+        </span>
+      );
+    case "sk-13":
+      return (
+        <Image
+          src="/icons/vscode.svg"
+          alt="VS Code"
+          width={16}
+          height={16}
+          className={iconClass}
+        />
+      );
+    case "sk-14":
+      return (
+        <Image
+          src="/icons/postman.svg"
+          alt="Postman"
+          width={16}
+          height={16}
+          className={iconClass}
+        />
+      );
+    case "sk-15":
+      return (
+        <Image
+          src="/icons/chrome.svg"
+          alt="Chrome DevTools"
+          width={16}
+          height={16}
+          className={iconClass}
+        />
+      );
+    default:
+      return (
+        <span
+          className={`inline-block h-1.5 w-1.5 rotate-45 ${
+            color === "cyan" ? "bg-[#4df2e6]" : "bg-[#f582c8]"
+          }`}
+        />
+      );
+  }
 }
 
 export function PlatformPanel({
@@ -57,12 +190,12 @@ export function PlatformPanel({
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    onSendPostcard(name.trim() || "Lorem Traveler");
+    onSendPostcard(name.trim() || "Visitor");
     setSentToast(true);
     setName("");
     setEmail("");
     setMessage("");
-    window.setTimeout(() => setSentToast(false), 3200);
+    window.setTimeout(() => setSentToast(false), 3800);
   }
 
   return (
@@ -101,16 +234,32 @@ export function PlatformPanel({
               Express: 30-second version
             </button>
             <div className="mt-2 flex flex-wrap gap-3 text-[12.5px] font-medium text-[#f3e6c8]">
-              {["Email", "Lorem", "Ipsum", "Dolor"].map((lbl) => (
-                <button
-                  key={lbl}
-                  type="button"
-                  onClick={() => onNavigateStation("contact")}
-                  className="border-b border-[#f3e6c8]/45 pb-0.5 transition hover:border-[#f3e6c8]"
-                >
-                  {lbl}
-                </button>
-              ))}
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="border-b border-[#f3e6c8]/45 pb-0.5 transition hover:border-[#f3e6c8]"
+              >
+                Email
+              </a>
+              <a
+                href={PROFILE.phoneHref}
+                className="border-b border-[#f3e6c8]/45 pb-0.5 transition hover:border-[#f3e6c8]"
+              >
+                Call
+              </a>
+              <button
+                type="button"
+                onClick={() => onNavigateStation("projects")}
+                className="border-b border-[#f3e6c8]/45 pb-0.5 transition hover:border-[#f3e6c8]"
+              >
+                Projects
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateStation("skills")}
+                className="border-b border-[#f3e6c8]/45 pb-0.5 transition hover:border-[#f3e6c8]"
+              >
+                Skills
+              </button>
               <button
                 type="button"
                 onClick={onOpenResume}
@@ -125,17 +274,31 @@ export function PlatformPanel({
         {/* ABOUT */}
         {station.id === "about" && (
           <div className="flex flex-col gap-4">
-            <div className="placeholder-box flex h-[158px] w-[142px] flex-col items-center justify-center gap-2 rounded-2xl">
-              <ImageOff className="h-7 w-7 text-[#f3e6c8]/45" />
-              <span className="font-mono text-[10px] tracking-[0.14em] text-[#f3e6c8]/55">
-                NO IMAGE
-              </span>
+            <div className="flex gap-3">
+              <div className="relative h-[164px] w-[132px] shrink-0 overflow-hidden rounded-2xl border border-white/20 shadow-[0_10px_28px_rgba(12,6,22,0.4)]">
+                <Image
+                  src={PROFILE.portraitSrc}
+                  alt={PROFILE.name}
+                  fill
+                  sizes="132px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="relative h-[164px] w-[132px] shrink-0 overflow-hidden rounded-2xl border border-white/20 shadow-[0_10px_28px_rgba(12,6,22,0.4)]">
+                <Image
+                  src={PROFILE.fullPhotoSrc}
+                  alt={`${PROFILE.name} full portrait`}
+                  fill
+                  sizes="132px"
+                  className="object-cover object-top"
+                />
+              </div>
             </div>
             <p className="text-[#ebe4f5]/86">{station.description}</p>
             {station.interests && (
               <div className="pt-1">
                 <div className="mb-2 text-[14px] font-bold text-[#f3e6c8]">
-                  Interests
+                  Focus Areas
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {station.interests.map((item) => (
@@ -214,18 +377,31 @@ export function PlatformPanel({
                     <p className="mt-2.5 text-[13px] text-[#ebe4f5]/82">
                       {item.summary}
                     </p>
-                    <button
-                      type="button"
-                      onClick={() => toggleCase(item.id)}
-                      className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#f3e6c8] transition hover:bg-white/16"
-                    >
-                      {open ? (
-                        <ChevronUp className="h-3.5 w-3.5" />
-                      ) : (
-                        <ChevronDown className="h-3.5 w-3.5" />
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleCase(item.id)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/8 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#f3e6c8] transition hover:bg-white/16"
+                      >
+                        {open ? (
+                          <ChevronUp className="h-3.5 w-3.5" />
+                        ) : (
+                          <ChevronDown className="h-3.5 w-3.5" />
+                        )}
+                        {open ? "Hide case study" : "Read the case study"}
+                      </button>
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-[#f3e6c8]/40 bg-[#f3e6c8]/15 px-3.5 py-1.5 text-[11.5px] font-semibold text-[#f3e6c8] transition hover:bg-[#f3e6c8]/26"
+                        >
+                          <span>Visit website</span>
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
                       )}
-                      {open ? "Hide case study" : "Read the case study"}
-                    </button>
+                    </div>
                     {open && (
                       <div className="mt-2.5 rounded-2xl border border-white/12 bg-black/20 p-3 text-[12.5px] text-[#ebe4f5]/80">
                         {item.caseStudy}
@@ -275,11 +451,7 @@ export function PlatformPanel({
                             : "border border-white/14 bg-white/6 text-[#f3e6c8]/90 hover:bg-white/12"
                         }`}
                       >
-                        <span
-                          className={`inline-block h-1.5 w-1.5 rotate-45 ${
-                            sk.color === "cyan" ? "bg-[#4df2e6]" : "bg-[#f582c8]"
-                          }`}
-                        />
+                        <SkillLogo id={sk.id} color={sk.color} />
                         <span className="font-semibold">{sk.label}</span>
                         <span className="text-[11px] text-[#ebe4f5]/58">
                           {sk.usedIn}
@@ -318,20 +490,49 @@ export function PlatformPanel({
         {station.id === "gallery" && station.galleryItems && (
           <div className="flex flex-col gap-4">
             <div className="grid grid-cols-3 gap-2.5">
-              {station.galleryItems.map((tile, idx) => (
-                <button
-                  key={tile.id}
-                  type="button"
-                  onClick={() => onOpenGallery(idx)}
-                  style={{ backgroundColor: tile.tint }}
-                  className="group relative flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#f3e6c8]/28 transition hover:scale-[1.04] hover:border-[#f3e6c8]/65"
-                >
-                  <ImageOff className="h-5 w-5 text-[#f3e6c8]/55 transition group-hover:text-[#f3e6c8]" />
-                  <span className="font-mono text-[8px] tracking-[0.1em] text-[#f3e6c8]/60">
-                    {tile.label}
-                  </span>
-                </button>
-              ))}
+              {station.galleryItems.map((tile, idx) => {
+                const TileIcon =
+                  idx === 2
+                    ? Layers
+                    : idx === 3
+                      ? Wand2
+                      : idx === 4
+                        ? Code2
+                        : Rocket;
+                return (
+                  <button
+                    key={tile.id}
+                    type="button"
+                    onClick={() => onOpenGallery(idx)}
+                    style={{ backgroundColor: tile.imageSrc ? undefined : tile.tint }}
+                    className="group relative flex aspect-square flex-col items-center justify-center gap-1 overflow-hidden rounded-xl border border-white/22 transition hover:scale-[1.04] hover:border-[#f3e6c8]/70"
+                  >
+                    {tile.imageSrc ? (
+                      <>
+                        <Image
+                          src={tile.imageSrc}
+                          alt={tile.imageAlt || tile.title}
+                          fill
+                          sizes="100px"
+                          className={`object-cover ${tile.imagePosition || "object-center"} transition duration-300 group-hover:scale-105`}
+                        />
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#160e22]/85 to-transparent px-1 pb-1 pt-4">
+                          <span className="font-mono text-[7.5px] font-semibold tracking-[0.08em] text-[#f3e6c8]">
+                            {tile.tag}
+                          </span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <TileIcon className="h-5 w-5 text-[#f3e6c8]/85 transition group-hover:text-[#fbf1d8]" />
+                        <span className="px-1 text-center font-mono text-[7.5px] font-semibold leading-tight tracking-[0.08em] text-[#f3e6c8]/80">
+                          {tile.tag}
+                        </span>
+                      </>
+                    )}
+                  </button>
+                );
+              })}
             </div>
             <button
               type="button"
@@ -346,42 +547,73 @@ export function PlatformPanel({
         {/* CONTACT */}
         {station.id === "contact" && (
           <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-start justify-between gap-2">
+            <p className="text-[12.5px] text-[#ebe4f5]/78">{station.description}</p>
+
+            <div className="flex flex-col gap-2 rounded-2xl border border-white/14 bg-white/[0.04] p-3">
+              <a
+                href={`mailto:${PROFILE.email}`}
+                className="flex items-center justify-between gap-2 text-[12.5px] font-semibold text-[#f3e6c8] transition hover:text-[#fbf1d8]"
+              >
+                <span className="inline-flex items-center gap-2 truncate">
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[#f3e6c8]/75" />
+                  <span className="truncate border-b border-[#f3e6c8]/35 pb-0.5">
+                    {PROFILE.email}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-[9px] tracking-[0.12em] text-[#ebe4f5]/52">
+                  EMAIL
+                </span>
+              </a>
+
+              <a
+                href={PROFILE.phoneHref}
+                className="flex items-center justify-between gap-2 text-[12.5px] font-semibold text-[#f3e6c8] transition hover:text-[#fbf1d8]"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="h-3.5 w-3.5 shrink-0 text-[#f3e6c8]/75" />
+                  <span className="border-b border-[#f3e6c8]/35 pb-0.5">
+                    {PROFILE.phone}
+                  </span>
+                </span>
+                <span className="shrink-0 font-mono text-[9px] tracking-[0.12em] text-[#ebe4f5]/52">
+                  PHONE
+                </span>
+              </a>
+            </div>
+
+            <div className="flex items-center justify-between gap-2">
               <div>
                 <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#ebe4f5]/52">
-                  EMAIL
+                  QUICK LINKS
                 </div>
-                <div className="mt-0.5 text-[12.5px] font-semibold text-[#f3e6c8] border-b border-[#f3e6c8]/35 w-fit pb-0.5">
-                  lorem.ipsum@example.com
+                <div className="mt-0.5 flex gap-3 text-[12px] font-medium text-[#f3e6c8]">
+                  <button
+                    type="button"
+                    onClick={() => onNavigateStation("projects")}
+                    className="border-b border-[#f3e6c8]/40 pb-0.5 hover:border-[#f3e6c8]"
+                  >
+                    Projects
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onNavigateStation("skills")}
+                    className="border-b border-[#f3e6c8]/40 pb-0.5 hover:border-[#f3e6c8]"
+                  >
+                    Skills
+                  </button>
                 </div>
               </div>
-              <div>
+              <div className="text-right">
                 <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#ebe4f5]/52">
                   RÉSUMÉ
                 </div>
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="mt-0.5 text-[12px] font-medium text-[#f3e6c8] border-b border-[#f3e6c8]/40 pb-0.5 hover:border-[#f3e6c8]"
+                  className="mt-0.5 border-b border-[#f3e6c8]/40 pb-0.5 text-[12px] font-medium text-[#f3e6c8] hover:border-[#f3e6c8]"
                 >
-                  lorem-ipsum.pdf
+                  View Summary
                 </button>
-              </div>
-            </div>
-
-            <div>
-              <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#ebe4f5]/52">
-                ELSEWHERE
-              </div>
-              <div className="mt-0.5 flex gap-3 text-[12px] font-medium text-[#f3e6c8]">
-                {["Lorem", "Ipsum", "Dolor"].map((lbl) => (
-                  <span
-                    key={lbl}
-                    className="border-b border-[#f3e6c8]/40 pb-0.5 cursor-pointer hover:border-[#f3e6c8]"
-                  >
-                    {lbl}
-                  </span>
-                ))}
               </div>
             </div>
 
@@ -393,7 +625,7 @@ export function PlatformPanel({
                 SEND A POSTCARD
               </div>
               <p className="mt-0.5 text-[11px] text-[#ebe4f5]/62">
-                Launch the miniature mail plane around the planet (static demo).
+                Launch the miniature mail plane around the planet, or reach out directly via email above.
               </p>
 
               <label
@@ -408,7 +640,7 @@ export function PlatformPanel({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Lorem Ipsum"
+                placeholder="Your name"
                 className="postcard-input mt-0.5 w-full rounded-xl px-3 py-1.5 text-[12px]"
               />
 
@@ -424,7 +656,7 @@ export function PlatformPanel({
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="lorem@example.com"
+                placeholder="you@example.com"
                 className="postcard-input mt-0.5 w-full rounded-xl px-3 py-1.5 text-[12px]"
               />
 
@@ -440,7 +672,7 @@ export function PlatformPanel({
                 rows={2}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Lorem ipsum dolor sit amet..."
+                placeholder="Hi Navdeep, let's talk about a project..."
                 className="postcard-input mt-0.5 w-full resize-none rounded-xl px-3 py-1.5 text-[12px]"
               />
 
@@ -454,7 +686,7 @@ export function PlatformPanel({
 
               {sentToast && (
                 <div className="mt-1.5 text-[11px] font-medium text-[#7ef7c9]">
-                  Mail plane launched! (Static preview — no backend.)
+                  Mail plane launched! Email {PROFILE.email} directly to connect.
                 </div>
               )}
             </form>

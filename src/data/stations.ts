@@ -9,6 +9,33 @@ export type StationId =
   | "gallery"
   | "contact";
 
+export interface ProfileInfo {
+  name: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  shortTagline: string;
+  email: string;
+  phone: string;
+  phoneHref: string;
+  portraitSrc: string;
+  fullPhotoSrc: string;
+}
+
+export const PROFILE: ProfileInfo = {
+  name: "Navdeep Singh",
+  firstName: "Navdeep",
+  lastName: "Singh",
+  role: "Full-Stack Developer · Frontend & Next.js",
+  shortTagline:
+    "Full-stack developer specializing in frontend, Next.js (RSC, SSR, PPR), smooth animations, API binding, and backend integration.",
+  email: "ns5516517@gmail.com",
+  phone: "7814150136",
+  phoneHref: "tel:7814150136",
+  portraitSrc: "/me.png",
+  fullPhotoSrc: "/full.png",
+};
+
 export interface CaseStudyItem {
   id: string;
   title: string;
@@ -16,6 +43,7 @@ export interface CaseStudyItem {
   period: string;
   summary: string;
   caseStudy: string;
+  liveUrl?: string;
   seeAlso?: { label: string; stationId: StationId };
 }
 
@@ -24,12 +52,16 @@ export interface SkillGroup {
   items: { id: string; label: string; usedIn: string; color: "cyan" | "pink" }[];
 }
 
-export interface GalleryPlaceholder {
+export interface GalleryItem {
   id: string;
-  label: string;
+  title: string;
+  tag: string;
   aspect: string;
   tint: string;
   caption: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  imagePosition?: string;
 }
 
 export interface StationData {
@@ -58,7 +90,7 @@ export interface StationData {
   projectItems?: CaseStudyItem[];
   skillGroups?: SkillGroup[];
   achievementItems?: { heading: string; bullets: string[] }[];
-  galleryItems?: GalleryPlaceholder[];
+  galleryItems?: GalleryItem[];
 }
 
 export const SPLINE_SCENE_URL =
@@ -77,9 +109,9 @@ export const STATIONS: StationData[] = [
     sideOffset: -0.94,
     icon: "home",
     labelBadges: ["Home Station"],
-    subtitle: "Lorem Ipsum",
+    subtitle: "Navdeep Singh",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.",
+      "Full-stack developer focused on crafting fast, animated frontend experiences with Next.js, React, and TypeScript—backed by solid API binding and server-side knowledge.",
   },
   {
     index: 1,
@@ -94,8 +126,15 @@ export const STATIONS: StationData[] = [
     icon: "about",
     labelBadges: ["About me"],
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.",
-    interests: ["Lorem Ipsum", "Dolor Sit", "Consectetur"],
+      "I'm Navdeep Singh, a full-stack developer who specializes in frontend engineering and Next.js. I love turning ideas into crisp, responsive interfaces with thoughtful animations, clean TypeScript architecture, and seamless API binding—while staying comfortable working across backend logic, rendering strategies (RSC, SSR, PPR), and production deployments on Vercel.",
+    interests: [
+      "Frontend & Next.js",
+      "UI Animations",
+      "API Binding",
+      "RSC · SSR · PPR",
+      "Backend Integration",
+      "Performance",
+    ],
   },
   {
     index: 2,
@@ -111,23 +150,22 @@ export const STATIONS: StationData[] = [
     labelBadges: ["Education"],
     educationItems: [
       {
-        school: "Lorem Ipsum University",
-        degree: "Dolor Sit Amet, Consectetur",
-        meta: "0000–0000 · Adipiscing Elit",
-        note: "Minor: Tempor Incididunt",
-        stats: [
-          { label: "METRIC A", value: "0.00" },
-          { label: "METRIC B", value: "0.00" },
-        ],
+        school: "Bachelor of Computer Applications (BCA)",
+        degree: "Undergraduate Degree · Computer Applications",
+        meta: "Higher Education",
+        stats: [{ label: "CGPA", value: "83" }],
       },
       {
-        school: "Sed Do Eiusmod Academy",
-        degree: "Ut Labore Et Dolore",
-        meta: "0000 · Magna Aliqua",
-        stats: [
-          { label: "SCORE I", value: "00.0%" },
-          { label: "SCORE II", value: "00.0%" },
-        ],
+        school: "12th Grade — Science",
+        degree: "Senior Secondary Education",
+        meta: "Science Stream",
+        stats: [{ label: "SCORE", value: "71%" }],
+      },
+      {
+        school: "10th Grade",
+        degree: "Secondary Education",
+        meta: "High School",
+        stats: [{ label: "SCORE", value: "90%" }],
       },
     ],
   },
@@ -142,38 +180,38 @@ export const STATIONS: StationData[] = [
     trackU: 3 / 9,
     sideOffset: 0.96,
     icon: "experience",
-    labelBadges: ["LoremCorp", "IpsumLab", "DolorTech"],
+    labelBadges: ["Next.js UI", "API & Backend", "Workflow"],
     experienceItems: [
       {
         id: "exp-1",
-        title: "Lorem Ipsum Studio",
-        role: "Consectetur Adipiscing Fellow",
-        period: "Month 0000 – Month 0000 · City",
+        title: "Frontend & Next.js Engineering",
+        role: "Full-Stack Developer · Frontend Specialist",
+        period: "Core Practice · Production UI",
         summary:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam quis nostrud.",
+          "Designing and building responsive web applications with React, Next.js, and TypeScript—combining clean component architecture with smooth, expressive animations.",
         caseStudy:
-          "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
-        seeAlso: { label: "Lorem Project I", stationId: "projects" },
+          "I pick the right Next.js rendering mode per route—React Server Components (RSC) to shrink client bundles, SSR for fresh request-time data, and Partial Prerendering (PPR) to keep static shells instant while streaming dynamic sections.",
+        seeAlso: { label: "ADMR Technologies", stationId: "projects" },
       },
       {
         id: "exp-2",
-        title: "Dolor Sit Collective",
-        role: "Eiusmod Tempor Lead",
-        period: "Month 0000 – Month 0000",
+        title: "API Binding & Backend Integration",
+        role: "End-to-End Feature Delivery",
+        period: "Full-Stack Capability",
         summary:
-          "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore.",
+          "Connecting frontend interfaces cleanly to REST APIs with strongly typed contracts, resilient loading/error handling, and practical backend knowledge.",
         caseStudy:
-          "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
+          "Before wiring UI states, I verify endpoints, payloads, headers, and edge cases in Postman—ensuring smooth data flow, proper validation feedback, and reliable debugging with browser DevTools.",
       },
       {
         id: "exp-3",
-        title: "Amet Systems Inc.",
-        role: "Labore Et Dolore Intern",
-        period: "Month 0000 – Month 0000 · Region",
+        title: "Shipping, Version Control & Tooling",
+        role: "Git · GitHub · Vercel · DevTools",
+        period: "Daily Workflow",
         summary:
-          "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur.",
+          "Managing clean repositories with Git and GitHub, iterating fast inside VS Code, profiling layout/network performance in DevTools, and deploying smoothly via Vercel.",
         caseStudy:
-          "Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat.",
+          "Every build is structured for maintainability—clear commit history, type-checked code, lint-clean pulls, and fast preview/production deploys on Vercel.",
       },
     ],
   },
@@ -188,29 +226,60 @@ export const STATIONS: StationData[] = [
     trackU: 4 / 9,
     sideOffset: -0.94,
     icon: "projects",
-    labelBadges: ["LoremPipe", "IpsumIQ"],
+    labelBadges: ["ADMR Tech", "House of Shahana", "Mirzana", "Storia"],
     projectItems: [
       {
         id: "proj-1",
-        title: "Lorem Ipsum Engine",
-        role: "Consectetur adipiscing elit, sed do eiusmod.",
-        period: "0000",
+        title: "ADMR Technologies",
+        role: "Next.js 16 · React 19 · TypeScript · Tailwind CSS v4 · Motion · Lenis",
+        period: "Multi-Page Agency Website",
         summary:
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "Modern website for an integrated marketing and communications agency showcasing six service verticals—Digital Marketing, Brand Strategy & Creatives, Media Planning & Buying, Public Relations, Celebrity & Influencer, and Event Management—with smooth scrolling and rich motion.",
         caseStudy:
-          "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.",
-        seeAlso: { label: "Lorem Ipsum Studio", stationId: "experience" },
+          "Built with the Next.js App Router, dynamic vertical detail routes (/verticals/[slug]), Embla Carousel, Base UI/shadcn components, and custom animation primitives including velocity marquees, pixel reveals, number rolls, text morphing, glass surfaces, variable-weight typography, parallax contact views, and custom preloaders. Also includes dynamic Open Graph and Twitter image generation.",
+        liveUrl: "https://admr-techs.vercel.app/",
+        seeAlso: { label: "Frontend & Next.js Engineering", stationId: "experience" },
       },
       {
         id: "proj-2",
-        title: "Dolor Sit Pipeline & Dashboard",
-        role: "Ut labore et dolore magna aliqua.",
-        period: "0000",
+        title: "House of Shahana",
+        role: "Next.js · Bridal Couture Showcase & Storefront",
+        period: "Luxury Fashion Website",
         summary:
-          "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.",
+          "Editorial bridal lehenga and couture website built with Next.js, highlighting curated collections including The Bridal Edit, The Mehfil Edit, Luxe Formals, and Festive Tales with direct WhatsApp concierge actions.",
         caseStudy:
-          "Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat.",
-        seeAlso: { label: "Amet Systems Inc.", stationId: "experience" },
+          "Features dynamic /product/[slug] pages, video storytelling for the Ik Kudi collection, Brides of Shahana gallery, testimonials, blog, appointment/inquiry flows, and policy pages—crafted for high-visual bridal browsing.",
+        liveUrl: "https://www.houseofshahana.com/",
+      },
+      {
+        id: "proj-3",
+        title: "Mirzana Admin",
+        role: "Private Project",
+        period: "Private Repository",
+        summary:
+          "Admin dashboard project contributed under a private repository. Full code walkthrough and feature breakdown available on request.",
+        caseStudy:
+          "Repository access is private, so source links are omitted. Happy to discuss architecture, UI flows, and implementation details directly via email or call.",
+      },
+      {
+        id: "proj-4",
+        title: "Storia",
+        role: "Private Project",
+        period: "Private Repository",
+        summary:
+          "Web application project contributed under a private repository. Full code walkthrough and feature breakdown available on request.",
+        caseStudy:
+          "Repository access is private, so source links are omitted. Happy to discuss architecture, animations, and implementation details directly via email or call.",
+      },
+      {
+        id: "proj-5",
+        title: "Storia AI",
+        role: "Private Project",
+        period: "Private Repository",
+        summary:
+          "AI-focused project contributed under a private repository. Full code walkthrough and feature breakdown available on request.",
+        caseStudy:
+          "Repository access is private, so source links are omitted. Happy to discuss integration flows, frontend experience, and implementation details directly via email or call.",
       },
     ],
   },
@@ -226,34 +295,36 @@ export const STATIONS: StationData[] = [
     sideOffset: 0.96,
     icon: "skills",
     labelBadges: ["Skills"],
-    description: "Pick a lorem chip to illuminate its crystal in the garden.",
+    description: "Pick a skill chip to illuminate its crystal in the garden.",
     skillGroups: [
       {
-        heading: "Lorem and ipsum tools",
+        heading: "Core Frontend & Next.js",
         items: [
-          { id: "sk-1", label: "Lorem Pipeline", usedIn: "Used in: IpsumIQ", color: "cyan" },
-          { id: "sk-2", label: "Dolor Models", usedIn: "Used in: IpsumIQ", color: "pink" },
-          { id: "sk-3", label: "Sit Engineering", usedIn: "Used in: IpsumIQ", color: "cyan" },
-          { id: "sk-4", label: "Amet Interface", usedIn: "Used in: IpsumIQ", color: "pink" },
-          { id: "sk-5", label: "Consectetur CLI", usedIn: "Used in: IpsumIQ", color: "cyan" },
+          { id: "sk-1", label: "TypeScript", usedIn: "Type-safe UI & APIs", color: "cyan" },
+          { id: "sk-2", label: "React", usedIn: "Component architecture", color: "pink" },
+          { id: "sk-3", label: "Next.js", usedIn: "Full-stack framework", color: "cyan" },
+          { id: "sk-4", label: "RSC", usedIn: "Server Components", color: "pink" },
+          { id: "sk-5", label: "SSR", usedIn: "Server-Side Rendering", color: "cyan" },
+          { id: "sk-6", label: "PPR", usedIn: "Partial Prerendering", color: "pink" },
         ],
       },
       {
-        heading: "Tempor and reporting",
+        heading: "Animations, APIs & Backend",
         items: [
-          { id: "sk-6", label: "Eiusmod Sheets", usedIn: "Used in: LoremPipe", color: "cyan" },
-          { id: "sk-7", label: "Magna Analysis", usedIn: "Used in: LoremCorp", color: "pink" },
+          { id: "sk-7", label: "UI Animations", usedIn: "Fluid motion & transitions", color: "cyan" },
+          { id: "sk-8", label: "API Binding", usedIn: "REST & typed data fetching", color: "pink" },
+          { id: "sk-9", label: "Backend Knowledge", usedIn: "Routes, auth & server logic", color: "cyan" },
+          { id: "sk-10", label: "Responsive UI", usedIn: "Mobile-first layouts", color: "pink" },
         ],
       },
       {
-        heading: "Languages and stacks",
+        heading: "Deployment & Developer Tools",
         items: [
-          { id: "sk-8", label: "LoremScript", usedIn: "Used in: IpsumIQ", color: "cyan" },
-          { id: "sk-9", label: "IpsumLang", usedIn: "Used in: Amet Systems", color: "pink" },
-          { id: "sk-10", label: "Dolor++", usedIn: "Used in: LoremCorp", color: "cyan" },
-          { id: "sk-11", label: "SQL Ipsum", usedIn: "Used in: LoremPipe", color: "pink" },
-          { id: "sk-12", label: "Tempor Boot", usedIn: "Used in: Amet Systems", color: "cyan" },
-          { id: "sk-13", label: "Adipiscing Stream", usedIn: "Used in: LoremPipe", color: "pink" },
+          { id: "sk-11", label: "Vercel", usedIn: "Production deployments", color: "cyan" },
+          { id: "sk-12", label: "Git & GitHub", usedIn: "Branching & collaboration", color: "pink" },
+          { id: "sk-13", label: "VS Code", usedIn: "Primary dev environment", color: "cyan" },
+          { id: "sk-14", label: "Postman", usedIn: "API testing & contracts", color: "pink" },
+          { id: "sk-15", label: "DevTools", usedIn: "Debugging & profiling", color: "cyan" },
         ],
       },
     ],
@@ -261,7 +332,7 @@ export const STATIONS: StationData[] = [
   {
     index: 6,
     id: "achievements",
-    title: "Achievements and Leadership",
+    title: "Strengths & Highlights",
     boardLabel: "ACHIEVEMENTS",
     platformLabel: "PLATFORM 6",
     nextLabel: "Continue journey to Gallery",
@@ -269,27 +340,36 @@ export const STATIONS: StationData[] = [
     trackU: 6 / 9,
     sideOffset: -0.94,
     icon: "achievements",
-    labelBadges: ["Achievements"],
+    labelBadges: ["Highlights"],
     achievementItems: [
       {
-        heading: "Lorem Ipsum Honor",
+        heading: "Next.js Rendering Mastery",
         bullets: [
-          "Lorem ipsum dolor sit amet, consectetur adipiscing elit",
-          "Sed do eiusmod tempor incididunt ut labore et dolore",
-          "Ut enim ad minim veniam quis nostrud exercitation",
+          "Comfortable choosing between RSC, SSR, and PPR for optimal UX",
+          "Clean separation of server data logic and interactive client UI",
+          "TypeScript-first codebases built for long-term readability",
         ],
       },
       {
-        heading: "Dolor Sit Role",
-        bullets: ["Consectetur batch '00"],
+        heading: "Animation & Visual Craft",
+        bullets: [
+          "Eye for smooth transitions, timing curves, and micro-interactions",
+          "Responsive glassmorphism and polished multi-device layouts",
+        ],
       },
       {
-        heading: "Amet Hackathon",
-        bullets: ["Lorem 5 finalist"],
+        heading: "Full-Stack API Confidence",
+        bullets: [
+          "Strong API binding habits covering loading, empty, and error states",
+          "Solid backend understanding backed by Postman request verification",
+        ],
       },
       {
-        heading: "Magna Aliqua Showcase",
-        bullets: ["Ipsum place, dolore qualifier"],
+        heading: "Reliable Delivery Workflow",
+        bullets: [
+          "Git & GitHub workflows with clean diffs and organized history",
+          "Fast Vercel deployments paired with thorough DevTools debugging",
+        ],
       },
     ],
   },
@@ -306,12 +386,60 @@ export const STATIONS: StationData[] = [
     icon: "gallery",
     labelBadges: ["Gallery"],
     galleryItems: [
-      { id: "g-1", label: "NO IMAGE", aspect: "1 / 1", tint: "rgba(58, 162, 171, 0.24)", caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
-      { id: "g-2", label: "NO IMAGE", aspect: "1 / 1", tint: "rgba(139, 198, 72, 0.22)", caption: "Sed do eiusmod tempor incididunt ut labore et dolore." },
-      { id: "g-3", label: "NO IMAGE", aspect: "1 / 1", tint: "rgba(226, 125, 166, 0.22)", caption: "Magna aliqua ut enim ad minim veniam quis." },
-      { id: "g-4", label: "NO IMAGE", aspect: "1 / 1", tint: "rgba(228, 201, 146, 0.2)", caption: "Duis aute irure dolor in reprehenderit in voluptate." },
-      { id: "g-5", label: "NO IMAGE", aspect: "1 / 1", tint: "rgba(122, 134, 210, 0.24)", caption: "Excepteur sint occaecat cupidatat non proident." },
-      { id: "g-6", label: "NO IMAGE", aspect: "1 / 1", tint: "rgba(217, 104, 87, 0.22)", caption: "Sunt in culpa qui officia deserunt mollit anim." },
+      {
+        id: "g-1",
+        title: "Navdeep Singh — Portrait",
+        tag: "PORTRAIT",
+        aspect: "1 / 1",
+        tint: "rgba(58, 162, 171, 0.24)",
+        caption: "Navdeep Singh — Full-Stack Developer specializing in Frontend & Next.js.",
+        imageSrc: "/me.png",
+        imageAlt: "Portrait of Navdeep Singh",
+        imagePosition: "object-top",
+      },
+      {
+        id: "g-2",
+        title: "Navdeep Singh — Full Shot",
+        tag: "PROFILE",
+        aspect: "1 / 1",
+        tint: "rgba(139, 198, 72, 0.22)",
+        caption: "Full-body portrait of Navdeep Singh.",
+        imageSrc: "/full.png",
+        imageAlt: "Full-body photo of Navdeep Singh",
+        imagePosition: "object-top",
+      },
+      {
+        id: "g-3",
+        title: "RSC · SSR · PPR",
+        tag: "NEXT.JS",
+        aspect: "1 / 1",
+        tint: "rgba(226, 125, 166, 0.22)",
+        caption: "Modern Next.js rendering architecture combining Server Components, SSR, and Partial Prerendering.",
+      },
+      {
+        id: "g-4",
+        title: "UI Motion & Polish",
+        tag: "ANIMATION",
+        aspect: "1 / 1",
+        tint: "rgba(228, 201, 146, 0.2)",
+        caption: "Crafting responsive, animated interfaces with smooth transitions and crisp visual feedback.",
+      },
+      {
+        id: "g-5",
+        title: "API & Backend Flow",
+        tag: "INTEGRATION",
+        aspect: "1 / 1",
+        tint: "rgba(122, 134, 210, 0.24)",
+        caption: "Type-safe API binding tested with Postman and paired with solid backend knowledge.",
+      },
+      {
+        id: "g-6",
+        title: "Vercel · Git · DevTools",
+        tag: "TOOLING",
+        aspect: "1 / 1",
+        tint: "rgba(217, 104, 87, 0.22)",
+        caption: "Shipping reliably with Git, GitHub, VS Code, browser DevTools, and Vercel deployments.",
+      },
     ],
   },
   {
@@ -326,6 +454,6 @@ export const STATIONS: StationData[] = [
     sideOffset: -0.94,
     icon: "contact",
     labelBadges: ["Contact"],
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    description: "Let's build something fast, polished, and memorable together.",
   },
 ];

@@ -229,30 +229,62 @@ function createClockTexture(): THREE.CanvasTexture {
   return tex;
 }
 
-function createPlaceholderArtTexture(accent: string): THREE.CanvasTexture {
+function createGalleryArtTexture(
+  label: string,
+  sub: string,
+  accent: string,
+  imageSrc?: string
+): THREE.CanvasTexture {
   const canvas = document.createElement("canvas");
-  canvas.width = 128;
-  canvas.height = 128;
+  canvas.width = 256;
+  canvas.height = 256;
   const ctx = canvas.getContext("2d");
-  if (ctx) {
-    ctx.fillStyle = "#2b213d";
-    ctx.fillRect(0, 0, 128, 128);
-    ctx.fillStyle = accent;
-    ctx.fillRect(10, 10, 108, 108);
-    ctx.strokeStyle = "rgba(243,230,200,0.45)";
-    ctx.setLineDash([6, 5]);
-    ctx.lineWidth = 3;
-    ctx.strokeRect(14, 14, 100, 100);
-    ctx.setLineDash([]);
-    ctx.fillStyle = "rgba(243,230,200,0.85)";
-    ctx.font = "bold 14px monospace";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("NO IMAGE", 64, 64);
-  }
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.needsUpdate = true;
+
+  const drawFallback = () => {
+    if (!ctx) return;
+    ctx.fillStyle = "#2b213d";
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillStyle = accent;
+    ctx.fillRect(16, 16, 224, 224);
+    ctx.strokeStyle = "rgba(243,230,200,0.45)";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(24, 24, 208, 208);
+    ctx.fillStyle = "#f3e6c8";
+    ctx.font = "bold 30px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, 128, sub ? 112 : 128);
+    if (sub) {
+      ctx.font = "bold 20px monospace";
+      ctx.fillStyle = "rgba(243,230,200,0.85)";
+      ctx.fillText(sub, 128, 152);
+    }
+    tex.needsUpdate = true;
+  };
+
+  drawFallback();
+
+  if (imageSrc && typeof window !== "undefined") {
+    const img = new window.Image();
+    img.onload = () => {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, 256, 256);
+      const scale = Math.max(256 / img.naturalWidth, 256 / img.naturalHeight);
+      const sw = 256 / scale;
+      const sh = 256 / scale;
+      const sx = (img.naturalWidth - sw) / 2;
+      const sy = 0; // keep top (head/face) framed cleanly
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, 256, 256);
+      ctx.strokeStyle = "rgba(243,230,200,0.65)";
+      ctx.lineWidth = 8;
+      ctx.strokeRect(4, 4, 248, 248);
+      tex.needsUpdate = true;
+    };
+    img.src = imageSrc;
+  }
+
   return tex;
 }
 
@@ -866,9 +898,9 @@ export function MiniWorldCanvas({
     const chartTex = createChartTexture();
     const clockTex = createClockTexture();
     const zTex = createZTexture();
-    const art1 = createPlaceholderArtTexture("#358f9b");
-    const art2 = createPlaceholderArtTexture("#d46656");
-    const art3 = createPlaceholderArtTexture("#698c4d");
+    const art1 = createGalleryArtTexture("NAVDEEP", "PORTRAIT", "#358f9b", "/me.png");
+    const art2 = createGalleryArtTexture("NAVDEEP", "PROFILE", "#d46656", "/full.png");
+    const art3 = createGalleryArtTexture("NEXT.JS", "RSC·SSR·PPR", "#698c4d");
 
     for (let si = 0; si < STATIONS.length; si++) {
       const st = STATIONS[si];

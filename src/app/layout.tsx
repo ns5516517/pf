@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lorem Ipsum — Interactive Low-Poly Mini World",
+  title: "Navdeep Singh — Full-Stack & Next.js Developer",
   description:
-    "Static Next.js 16 interactive low-poly miniature planet portfolio experience built with Spline 3D, Hana 2D, and Three.js.",
+    "Interactive 3D portfolio of Navdeep Singh, a full-stack developer specializing in frontend, Next.js (RSC, SSR, PPR), TypeScript, React, smooth animations, API binding, and backend integration.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
